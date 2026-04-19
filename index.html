@@ -1,0 +1,1771 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bidin X — The Future on Your Wrist</title>
+    <meta
+      name="description"
+      content="Bidin X premium smartwatches — performance, health, and style engineered for the future."
+    />
+    <link rel="stylesheet" href="/src/output.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #0f172a;
+        color: #fff;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Syne", sans-serif;
+      }
+      .gt {
+        background: linear-gradient(135deg, #60a5fa, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .gt2 {
+        background: linear-gradient(135deg, #a78bfa, #60a5fa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .glow-btn {
+        box-shadow:
+          0 0 28px rgba(37, 99, 235, 0.5),
+          0 0 60px rgba(37, 99, 235, 0.12);
+      }
+      .dot-grid {
+        background-image: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.14) 1px,
+          transparent 1px
+        );
+        background-size: 36px 36px;
+      }
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 0;
+        height: 1.5px;
+        background: linear-gradient(90deg, #3b82f6, #22d3ee);
+        transition: width 0.3s;
+        border-radius: 2px;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+      .card-lift {
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
+      }
+      .card-lift:hover {
+        transform: translateY(-7px);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+      @keyframes pulseRing {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.07);
+        }
+      }
+      .animate-fade-up {
+        animation: fadeUp 0.7s ease forwards;
+      }
+      .animate-fade-up-d {
+        animation: fadeUp 0.7s 0.15s ease forwards;
+      }
+      .animate-fade-up-d2 {
+        animation: fadeUp 0.7s 0.3s ease forwards;
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+      .animate-float-r {
+        animation: float 6s 3s ease-in-out infinite;
+      }
+      .animate-pulse-ring {
+        animation: pulseRing 2s ease-in-out infinite;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 10px;
+      }
+
+      /*  LOGO */
+      .logo-icon {
+        background: linear-gradient(
+          135deg,
+          #2563eb,
+          #3b82f6,
+          #22d3ee
+        ) !important;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.45) !important;
+      }
+      /* LOGO TEXT */
+      .logo-text {
+        font-family: "Syne", sans-serif !important;
+        font-weight: 800 !important;
+        font-size: 1.125rem !important;
+        letter-spacing: -0.025em !important;
+      }
+
+      /*  LIGHT MODE OVERRIDES */
+      html:not(.dark) body {
+        background: #f0f4ff;
+        color: #0f172a;
+      }
+      html:not(.dark) nav {
+        background: rgba(255, 255, 255, 0.92) !important;
+        border-color: #dde3f0;
+      }
+      html:not(.dark) .bg-surface-950 {
+        background: #dde3f0;
+      }
+      html:not(.dark) .bg-surface-900 {
+        background: #eef1f8;
+      }
+      html:not(.dark) .bg-surface-800 {
+        background: #ffffff;
+      }
+      html:not(.dark) .bg-surface-800\/40 {
+        background: rgba(255, 255, 255, 0.7);
+      }
+      html:not(.dark) .bg-surface-800\/30 {
+        background: rgba(255, 255, 255, 0.6);
+      }
+      html:not(.dark) .border-surface-800 {
+        border-color: #dde3f0;
+      }
+      html:not(.dark) .border-surface-700 {
+        border-color: #c8d0e0;
+      }
+      html:not(.dark) footer {
+        background: #e4eaf7 !important;
+        border-color: #dde3f0 !important;
+      }
+      html:not(.dark) .text-white {
+        color: #0f172a;
+      }
+      html:not(.dark) .text-slate-400 {
+        color: #4b5a7a;
+      }
+      html:not(.dark) .text-slate-500 {
+        color: #5e6e90;
+      }
+      html:not(.dark) .text-slate-600 {
+        color: #7a8aaa;
+      }
+      html:not(.dark) .text-slate-300 {
+        color: #2a3550;
+      }
+      html:not(.dark) .dot-grid {
+        background-image: radial-gradient(
+          circle,
+          rgba(37, 99, 235, 0.1) 1px,
+          transparent 1px
+        );
+        background-size: 36px 36px;
+      }
+      html:not(.dark) .card-lift {
+        box-shadow: 0 2px 16px rgba(30, 64, 175, 0.08);
+      }
+      html:not(.dark) .card-lift:hover {
+        box-shadow: 0 8px 32px rgba(30, 64, 175, 0.16);
+      }
+      html:not(.dark) .cta-banner {
+        background: linear-gradient(
+          135deg,
+          #1e3a8a 0%,
+          #1e40af 50%,
+          #1d4ed8 100%
+        ) !important;
+        border-color: rgba(59, 130, 246, 0.3) !important;
+      }
+      html:not(.dark) .cta-banner .text-white,
+      html:not(.dark) .cta-banner h2,
+      html:not(.dark) .cta-banner p {
+        color: #ffffff !important;
+      }
+      html:not(.dark) .cta-banner .text-slate-400 {
+        color: rgba(255, 255, 255, 0.75) !important;
+      }
+      html:not(.dark) .cta-banner .text-slate-500 {
+        color: rgba(255, 255, 255, 0.65) !important;
+      }
+      html:not(.dark) #mob-menu {
+        background: #ffffff;
+        border-color: #dde3f0;
+      }
+      html:not(.dark) .text-brand-400 {
+        color: #1d4ed8;
+      }
+      html:not(.dark) ::-webkit-scrollbar-track {
+        background: #eef1f8;
+      }
+      html:not(.dark) ::-webkit-scrollbar-thumb {
+        background: #c8d0e0;
+      }
+
+      /* FIX: Login and Buy Now buttons always blue bg + white text  */
+      a.nav-login-btn,
+      .nav-login-btn,
+      a.mob-login-btn,
+      .mob-login-btn,
+      a.buy-now-btn,
+      .bg-brand-600,
+      .glow-btn {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+        transition: all 0.2s ease;
+      }
+      a.nav-login-btn:hover,
+      .nav-login-btn:hover,
+      a.mob-login-btn:hover,
+      a.buy-now-btn:hover,
+      .bg-brand-600:hover,
+      .glow-btn:hover {
+        background-color: #3b82f6 !important;
+        color: #ffffff !important;
+      }
+      html:not(.dark) a.nav-login-btn,
+      html:not(.dark) .nav-login-btn,
+      html:not(.dark) a.mob-login-btn,
+      html:not(.dark) .bg-brand-600 {
+        color: #ffffff !important;
+      }
+      .card-lift a.bg-brand-600,
+      .card-lift .bg-brand-600 {
+        color: white !important;
+      }
+      .nav-link.active {
+        color: white !important;
+      }
+      html:not(.dark) .nav-link.active {
+        color: #0f172a !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-surface-900/75 backdrop-blur-2xl border-b border-surface-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-[68px]">
+          <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+            <div
+              class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shrink-0"
+            >
+              <span class="logo-text text-white text-base">X</span>
+            </div>
+            <span class="logo-text text-white"
+              >Bidin <span class="gt">X</span></span
+            >
+          </a>
+          <ul class="hidden md:flex items-center gap-7">
+            <li>
+              <a
+                href="#"
+                class="nav-link active text-sm font-medium text-white transition-colors"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="src/html/collection.html"
+                class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors"
+                >Collection</a
+              >
+            </li>
+            <li>
+              <a
+                href="src/html/features.html"
+                class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors"
+                >Features</a
+              >
+            </li>
+            <li>
+              <a
+                href="src/html/contact.html"
+                class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors"
+                >Contact</a
+              >
+            </li>
+          </ul>
+          <div class="flex items-center gap-2.5">
+            <button
+              onclick="toggleDark()"
+              id="dark-btn"
+              aria-label="Toggle dark mode"
+              class="hidden md:flex items-center gap-2 text-xs font-medium text-slate-400 hover:text-white bg-surface-800 hover:bg-surface-750 border border-surface-700 hover:border-surface-600 px-3 py-2 rounded-xl transition-all"
+            >
+              <svg
+                id="theme-icon"
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
+                />
+              </svg>
+              <span id="theme-label">Dark</span>
+            </button>
+            <a
+              id="cart-btn"
+              href="/src/html/addtocard.html"
+              aria-label="Cart"
+              class="relative hidden md:flex w-9 h-9 rounded-xl bg-surface-800 border border-surface-700 items-center justify-center text-slate-400 hover:text-white transition-all hover:border-brand-600"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+              <span
+                id="cart-count"
+                class="absolute -top-1.5 -right-1.5 hidden w-4 h-4 rounded-full bg-brand-500 text-white text-[9px] font-bold items-center justify-center"
+                >0</span
+              >
+            </a>
+            <a
+              href="/src/html/login.html"
+              class="nav-login-btn hidden md:inline-flex items-center gap-1.5 text-sm font-semibold px-5 py-2 rounded-xl transition-all shadow-md"
+              >Login</a
+            >
+            <button
+              onclick="toggleMenu()"
+              class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-surface-800 transition-all border border-surface-700"
+              aria-label="Menu"
+            >
+              <svg
+                id="ic-open"
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <svg
+                id="ic-close"
+                class="w-4 h-4 hidden"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile drawer -->
+      <div
+        id="mob-menu"
+        class="hidden md:hidden border-t border-surface-800 bg-surface-900 px-4 pb-5 pt-3"
+      >
+        <a
+          href="/index.html"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-surface-800 transition-all"
+          >Home</a
+        >
+        <a
+          href="/src/html/collection.html"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-surface-800 transition-all"
+          >Collection</a
+        >
+        <a
+          href="/src/html/features.html"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-surface-800 transition-all"
+          >Features</a
+        >
+        <a
+          href="/src/html/contact.html"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-surface-800 transition-all"
+          >Contact</a
+        >
+        <div class="flex gap-2 pt-3 border-t border-surface-800 mt-2">
+          <button
+            onclick="toggleDark()"
+            class="flex-1 text-xs font-medium text-slate-400 bg-surface-800 border border-surface-700 px-3 py-2.5 rounded-xl hover:text-white transition-all"
+          >
+            🌙 Toggle
+          </button>
+          <a
+            href="/src/html/login.html"
+            class="mob-login-btn flex-1 text-center text-sm font-semibold px-3 py-2.5 rounded-xl transition-all"
+            >Login →</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero section -->
+    <section
+      class="relative min-h-screen flex items-center dot-grid overflow-hidden"
+    >
+      <div class="absolute inset-0 pointer-events-none z-0">
+        <div
+          class="absolute top-20 left-[-8%] w-[450px] h-[450px] rounded-full bg-brand-700/20 blur-[100px]"
+        ></div>
+        <div
+          class="absolute bottom-10 right-[-8%] w-[450px] h-[450px] rounded-full bg-cyan-600/15 blur-[100px]"
+        ></div>
+        <div
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-brand-900/25 blur-[120px]"
+        ></div>
+      </div>
+      <div
+        class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 w-full"
+      >
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div
+              class="animate-fade-up opacity-0 flex flex-wrap items-center gap-2.5 mb-7"
+            >
+              <span
+                class="flex items-center gap-2 bg-brand-900/70 border border-brand-800/80 text-cyan-400 text-xs font-semibold px-4 py-1.5 rounded-full"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse inline-block"
+                ></span>
+                2025 Lineup — Now Live
+              </span>
+              <span
+                class="hidden sm:inline-flex items-center gap-1.5 bg-surface-800 border border-surface-700 text-slate-400 text-xs px-3 py-1.5 rounded-full"
+              >
+                <svg
+                  class="w-3 h-3 text-yellow-400 fill-yellow-400"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  />
+                </svg>
+                Rated 4.9 / 5
+              </span>
+            </div>
+            <h1
+              class="animate-fade-up opacity-0 font-display font-extrabold text-[3.1rem] sm:text-[4.5rem] lg:text-[5rem] leading-[1.0] tracking-tight mb-6"
+            >
+              The Future<br />
+              <span class="relative inline-block">
+                on Your
+                <svg
+                  class="absolute -bottom-1 left-0 w-full h-auto"
+                  viewBox="0 0 300 8"
+                  fill="none"
+                >
+                  <path
+                    d="M2 6 C80 2, 220 2, 298 6"
+                    stroke="url(#ug)"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <defs>
+                    <linearGradient id="ug" x1="0" y1="0" x2="300" y2="0">
+                      <stop stop-color="#3b82f6" />
+                      <stop offset="1" stop-color="#22d3ee" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
+              <span class="gt"> Wrist</span>
+            </h1>
+            <p
+              class="animate-fade-up-d opacity-0 text-slate-400 text-lg leading-relaxed mb-9 max-w-[480px]"
+            >
+              Premium smartwatches engineered for performance, health tracking,
+              and timeless style. Crafted for those who demand the best.
+            </p>
+            <div
+              class="animate-fade-up-d2 opacity-0 flex flex-wrap gap-3 mb-12"
+            >
+              <a
+                href="src/html/collection.html"
+                class="inline-flex items-center gap-2.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm px-7 py-3.5 rounded-2xl transition-all glow-btn"
+              >
+                Explore Collection
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+              <a
+                href="src/html/features.html"
+                class="inline-flex items-center gap-2.5 bg-surface-800/80 hover:bg-surface-750 border border-surface-700 hover:border-surface-600 text-white font-semibold text-sm px-7 py-3.5 rounded-2xl transition-all"
+              >
+                See Features
+              </a>
+            </div>
+            <div
+              class="animate-fade-up-d2 opacity-0 grid grid-cols-3 gap-0 pt-8 border-t border-surface-800"
+            >
+              <div class="pr-6 border-r border-surface-800">
+                <div class="font-display font-extrabold text-3xl gt mb-0.5">
+                  50K+
+                </div>
+                <div class="text-slate-500 text-xs leading-tight">
+                  Happy<br />Customers
+                </div>
+              </div>
+              <div class="px-6 border-r border-surface-800">
+                <div class="font-display font-extrabold text-3xl gt mb-0.5">
+                  12+
+                </div>
+                <div class="text-slate-500 text-xs leading-tight">
+                  Watch<br />Models
+                </div>
+              </div>
+              <div class="pl-6">
+                <div class="font-display font-extrabold text-3xl gt mb-0.5">
+                  4.9★
+                </div>
+                <div class="text-slate-500 text-xs leading-tight">
+                  Average<br />Rating
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Watch visual -->
+          <div class="flex justify-center lg:justify-end relative">
+            <div
+              class="absolute inset-0 flex items-center justify-center pointer-events-none"
+            >
+              <div
+                class="w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] rounded-full border border-brand-600/10 animate-pulse-ring"
+              ></div>
+              <div
+                class="absolute w-[240px] h-[240px] sm:w-[300px] sm:h-[300px] rounded-full border border-cyan-400/10 animate-pulse-ring"
+                style="animation-delay: 0.6s"
+              ></div>
+            </div>
+            <div
+              class="absolute w-72 h-72 rounded-full bg-brand-600/10 blur-3xl pointer-events-none"
+            ></div>
+            <div class="relative animate-float z-10">
+              <img
+                src="/src/images/sectionimg.jpg"
+                alt="Bidin X Smartwatch"
+                class="w-64 sm:w-80 lg:w-[400px] object-cover rounded-[2.5rem] drop-shadow-2xl"
+                style="aspect-ratio: 1; object-position: center"
+              />
+              <div
+                class="absolute -left-5 top-1/4 bg-surface-800/95 backdrop-blur-sm border border-surface-700 rounded-2xl px-3.5 py-2.5 shadow-xl animate-float-r hidden sm:block"
+              >
+                <div class="text-[10px] text-slate-500 mb-0.5">Heart Rate</div>
+                <div
+                  class="font-display font-extrabold text-sm text-red-400 flex items-center gap-1"
+                >
+                  <svg class="w-3 h-3 fill-red-400" viewBox="0 0 20 20">
+                    <path
+                      d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                    />
+                  </svg>
+                  72 BPM
+                </div>
+              </div>
+              <div
+                class="absolute -right-7 top-[45%] bg-surface-800/95 backdrop-blur-sm border border-surface-700 rounded-2xl px-3.5 py-2.5 shadow-xl animate-float hidden sm:block"
+                style="animation-delay: 1.5s"
+              >
+                <div class="text-[10px] text-slate-500 mb-0.5">Battery</div>
+                <div class="font-display font-extrabold text-sm text-green-400">
+                  87% ⚡
+                </div>
+              </div>
+              <div
+                class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-surface-800/95 backdrop-blur-sm border border-surface-700 rounded-2xl px-4 py-2.5 shadow-xl animate-float-r hidden sm:block"
+                style="animation-delay: 2s"
+              >
+                <div class="text-[10px] text-slate-500 mb-0.5">Sleep Score</div>
+                <div class="font-display font-extrabold text-sm text-cyan-400">
+                  92 / 100 🌙
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-slate-700 z-10"
+      >
+        <span class="text-[10px] tracking-widest uppercase">Scroll</span>
+        <div
+          class="w-px h-8 bg-gradient-to-b from-slate-600 to-transparent"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Features strip -->
+    <section class="bg-surface-800/40 border-b border-surface-800 py-14 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-surface-700"
+        >
+          <div class="flex items-start gap-4 lg:px-8 lg:first:pl-0">
+            <div
+              class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-800 to-brand-900 border border-brand-800/50 flex items-center justify-center shrink-0"
+            >
+              <svg
+                class="w-5 h-5 text-brand-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-bold text-sm mb-1">
+                Health Tracking
+              </div>
+              <div class="text-slate-500 text-xs leading-relaxed">
+                ECG, SpO2, blood glucose
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 lg:px-8">
+            <div
+              class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-900/50 to-cyan-900/20 border border-cyan-800/25 flex items-center justify-center shrink-0"
+            >
+              <svg
+                class="w-5 h-5 text-cyan-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-bold text-sm mb-1">
+                Multi-Band GPS
+              </div>
+              <div class="text-slate-500 text-xs leading-relaxed">
+                GPS + GLONASS + Galileo
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 lg:px-8">
+            <div
+              class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-900/40 to-yellow-900/10 border border-yellow-800/20 flex items-center justify-center shrink-0"
+            >
+              <svg
+                class="w-5 h-5 text-yellow-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-bold text-sm mb-1">
+                21-Day Battery
+              </div>
+              <div class="text-slate-500 text-xs leading-relaxed">
+                Fast charge, ultra-long life
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 lg:px-8 lg:last:pr-0">
+            <div
+              class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-900/40 to-blue-900/10 border border-blue-800/20 flex items-center justify-center shrink-0"
+            >
+              <svg
+                class="w-5 h-5 text-blue-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-bold text-sm mb-1">
+                5ATM Waterproof
+              </div>
+              <div class="text-slate-500 text-xs leading-relaxed">
+                Swim & dive to 50m depth
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features products -->
+    <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div
+        class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14"
+      >
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-4 h-px bg-brand-500"></div>
+            <span
+              class="text-brand-400 text-xs font-semibold uppercase tracking-[.15em]"
+              >Top Picks</span
+            >
+          </div>
+          <h2
+            class="font-display text-4xl sm:text-5xl font-extrabold leading-tight"
+          >
+            Featured <span class="gt">Watches</span>
+          </h2>
+        </div>
+        <a
+          href="src/html/collection.html"
+          class="shrink-0 text-sm font-medium text-slate-400 hover:text-white border border-surface-700 hover:border-surface-600 bg-surface-800 px-5 py-2.5 rounded-xl transition-all flex items-center gap-2"
+        >
+          View all
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div
+          class="card-lift bg-surface-800 border border-surface-700 hover:border-brand-600 rounded-3xl overflow-hidden"
+        >
+          <div
+            class="relative bg-surface-950 h-60 flex items-center justify-center overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-950/50"
+            ></div>
+            <span
+              class="absolute top-3 left-3 z-10 flex items-center gap-1.5 bg-cyan-900/60 border border-cyan-800/60 text-cyan-400 text-xs font-bold px-3 py-1 rounded-full"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block animate-pulse"
+              ></span
+              >NEW
+            </span>
+            <button
+              onclick="addToCart()"
+              class="absolute top-3 right-3 z-10 w-8 h-8 rounded-xl bg-surface-900/80 border border-surface-700 flex items-center justify-center text-slate-500 hover:text-red-400 transition-colors"
+              aria-label="Wishlist"
+            >
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                />
+              </svg>
+            </button>
+            <img
+              src="/src/images/cardimg1.jpg"
+              alt="ProX Ultra"
+              class="w-36 h-36 object-cover rounded-2xl transition-transform duration-500 relative z-0"
+            />
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span
+                class="text-brand-400 text-xs font-semibold uppercase tracking-wide"
+                >BidinX Pro</span
+              >
+              <span class="flex items-center gap-1 text-xs text-yellow-400">
+                <svg class="w-3 h-3 fill-yellow-400" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  />
+                </svg>
+                4.8 <span class="text-slate-600">(234)</span>
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2">ProX Ultra</h3>
+            <p class="text-slate-500 text-sm mb-3 line-clamp-2 leading-relaxed">
+              AMOLED display, multi-band GPS & advanced heart rate monitoring.
+              The ultimate daily driver.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >GPS</span
+              >
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >AMOLED</span
+              >
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >ECG</span
+              >
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >5ATM</span
+              >
+            </div>
+            <div
+              class="flex items-center justify-between pt-3 border-t border-surface-700"
+            >
+              <div>
+                <span class="font-display font-extrabold text-2xl">$299</span>
+                <span class="text-slate-600 text-sm line-through ml-2"
+                  >$349</span
+                >
+              </div>
+              <a
+                href="src/html/shop.html"
+                class="bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md shadow-brand-600/20"
+                >Buy Now</a
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div
+          class="card-lift bg-surface-800 border border-surface-700 hover:border-cyan-600 rounded-3xl overflow-hidden"
+        >
+          <div
+            class="relative bg-surface-950 h-60 flex items-center justify-center overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-950/50"
+            ></div>
+            <span
+              class="absolute top-3 left-3 z-10 bg-orange-900/60 border border-orange-800/60 text-orange-400 text-xs font-bold px-3 py-1 rounded-full"
+              >🔥 HOT</span
+            >
+            <button
+              onclick="addToCart()"
+              class="absolute top-3 right-3 z-10 w-8 h-8 rounded-xl bg-surface-900/80 border border-surface-700 flex items-center justify-center text-slate-500 hover:text-red-400 transition-colors"
+              aria-label="Wishlist"
+            >
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                />
+              </svg>
+            </button>
+            <img
+              src="/src/images/sport.png"
+              alt="ActiveX Sport"
+              class="w-36 h-36 object-cover rounded-2xl transition-transform duration-500 relative z-0"
+            />
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span
+                class="text-cyan-400 text-xs font-semibold uppercase tracking-wide"
+                >BidinX Sport</span
+              >
+              <span class="flex items-center gap-1 text-xs text-yellow-400">
+                <svg class="w-3 h-3 fill-yellow-400" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  />
+                </svg>
+                4.7 <span class="text-slate-600">(189)</span>
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2">ActiveX Sport</h3>
+            <p class="text-slate-500 text-sm mb-3 line-clamp-2 leading-relaxed">
+              Built for athletes — VO2 max, sleep tracking & 14-day battery life
+              on a single charge.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >VO2 Max</span
+              >
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >14-Day</span
+              >
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >SpO2</span
+              >
+            </div>
+            <div
+              class="flex items-center justify-between pt-3 border-t border-surface-700"
+            >
+              <span class="font-display font-extrabold text-2xl">$199</span>
+              <a
+                href="/src/images/classic.png"
+                class="bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md shadow-cyan-600/20"
+                >Buy Now</a
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div
+          class="card-lift bg-surface-800 border border-surface-700 hover:border-violet-600 rounded-3xl overflow-hidden sm:col-span-2 lg:col-span-1"
+        >
+          <div
+            class="relative bg-surface-950 h-60 flex items-center justify-center overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-950/50"
+            ></div>
+            <span
+              class="absolute top-3 left-3 z-10 bg-red-900/60 border border-red-800/60 text-red-400 text-xs font-bold px-3 py-1 rounded-full"
+              >SALE −11%</span
+            >
+            <button
+              onclick="addToCart()"
+              class="absolute top-3 right-3 z-10 w-8 h-8 rounded-xl bg-surface-900/80 border border-surface-700 flex items-center justify-center text-slate-500 hover:text-red-400 transition-colors"
+              aria-label="Wishlist"
+            >
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                />
+              </svg>
+            </button>
+            <img
+              src="/src/images/cardimg3.jpg"
+              alt="SlimX Classic"
+              class="w-36 h-36 object-cover rounded-2xl transition-transform duration-500 relative z-0"
+            />
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span
+                class="text-violet-400 text-xs font-semibold uppercase tracking-wide"
+                >BidinX Luxury</span
+              >
+              <span class="flex items-center gap-1 text-xs text-yellow-400">
+                <svg class="w-3 h-3 fill-yellow-400" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  />
+                </svg>
+                4.9 <span class="text-slate-600">(97)</span>
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2">SlimX Classic</h3>
+            <p class="text-slate-500 text-sm mb-3 line-clamp-2 leading-relaxed">
+              Ultra-thin titanium with sapphire glass, ECG & premium Italian
+              leather strap.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >Sapphire</span
+              >
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >Titanium</span
+              >
+              <span
+                class="text-xs text-slate-400 bg-surface-900 border border-surface-700 px-2 py-0.5 rounded-lg"
+                >ECG</span
+              >
+            </div>
+            <div
+              class="flex items-center justify-between pt-3 border-t border-surface-700"
+            >
+              <div>
+                <span class="font-display font-extrabold text-2xl">$399</span>
+                <span class="text-slate-600 text-sm line-through ml-2"
+                  >$449</span
+                >
+              </div>
+              <a
+                href="src/html/shop.html"
+                class="bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md shadow-violet-600/20"
+                >Buy Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design for every moment  -->
+    <section class="py-24 bg-surface-800/30 border-y border-surface-800 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-14 items-center">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-4">
+              <img
+                src="/src/images/undersection1.png"
+                alt="Sport lifestyle"
+                class="w-full h-44 object-cover rounded-2xl"
+              />
+              <img
+                src="/src/images/under2.png"
+                alt="Health"
+                class="w-full h-32 object-cover rounded-2xl"
+              />
+            </div>
+            <div class="space-y-4 mt-8">
+              <img
+                src="/src/images/under3.png"
+                alt="Running"
+                class="w-full h-32 object-cover rounded-2xl"
+              />
+              <img
+                src="/src/images/under5.png"
+                alt="Adventure"
+                class="w-full h-44 object-cover rounded-2xl"
+              />
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-4 h-px bg-cyan-400"></div>
+              <span
+                class="text-cyan-400 text-xs font-semibold uppercase tracking-[.15em]"
+                >Built for Life</span
+              >
+            </div>
+            <h2
+              class="font-display text-4xl sm:text-5xl font-extrabold leading-tight mb-6"
+            >
+              Designed for<br /><span class="gt">Every Moment</span>
+            </h2>
+            <p class="text-slate-400 leading-relaxed mb-8">
+              From morning runs to boardroom meetings, from mountain hikes to
+              peaceful sleep — Bidin X adapts to your life.
+            </p>
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-start gap-3">
+                <div
+                  class="w-5 h-5 rounded-full bg-brand-900 border border-brand-800 flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <svg
+                    class="w-3 h-3 text-brand-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-sm mb-0.5">
+                    Real-time health insights
+                  </div>
+                  <div class="text-slate-500 text-xs">
+                    Continuous monitoring with AI-powered analysis and instant
+                    alerts
+                  </div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div
+                  class="w-5 h-5 rounded-full bg-brand-900 border border-brand-800 flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <svg
+                    class="w-3 h-3 text-brand-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-sm mb-0.5">
+                    Precision navigation
+                  </div>
+                  <div class="text-slate-500 text-xs">
+                    Multi-band GPS with topographic maps and turn-by-turn
+                    directions
+                  </div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div
+                  class="w-5 h-5 rounded-full bg-brand-900 border border-brand-800 flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <svg
+                    class="w-3 h-3 text-brand-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-sm mb-0.5">
+                    Seamless connectivity
+                  </div>
+                  <div class="text-slate-500 text-xs">
+                    NFC payments, Bluetooth 5.3, Wi-Fi and optional LTE
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <a
+              href="src/html/features.html"
+              class="inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 font-semibold text-sm transition-colors"
+            >
+              Explore all features
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  Number that matter -->
+    <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-14">
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <div class="w-4 h-px bg-brand-500"></div>
+          <span
+            class="text-brand-400 text-xs font-semibold uppercase tracking-[.15em]"
+            >Specs</span
+          >
+          <div class="w-4 h-px bg-brand-500"></div>
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold">
+          Numbers That <span class="gt">Matter</span>
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div
+          class="bg-surface-800 border border-surface-700 hover:border-brand-600 rounded-3xl p-7 text-center transition-all group"
+        >
+          <div
+            class="font-display text-5xl font-extrabold gt mb-2 group-hover:scale-110 transition-transform inline-block"
+          >
+            21
+          </div>
+          <div class="text-slate-300 font-semibold text-sm mb-1">
+            Day Battery
+          </div>
+          <div class="text-slate-600 text-xs">TitanX Max</div>
+        </div>
+        <div
+          class="bg-surface-800 border border-surface-700 hover:border-cyan-600 rounded-3xl p-7 text-center transition-all group"
+        >
+          <div
+            class="font-display text-5xl font-extrabold text-cyan-400 mb-2 group-hover:scale-110 transition-transform inline-block"
+          >
+            50m
+          </div>
+          <div class="text-slate-300 font-semibold text-sm mb-1">
+            Water Depth
+          </div>
+          <div class="text-slate-600 text-xs">5ATM certified</div>
+        </div>
+        <div
+          class="bg-surface-800 border border-surface-700 hover:border-green-600 rounded-3xl p-7 text-center transition-all group"
+        >
+          <div
+            class="font-display text-5xl font-extrabold text-green-400 mb-2 group-hover:scale-110 transition-transform inline-block"
+          >
+            98%
+          </div>
+          <div class="text-slate-300 font-semibold text-sm mb-1">
+            HR Accuracy
+          </div>
+          <div class="text-slate-600 text-xs">Medical grade</div>
+        </div>
+        <div
+          class="bg-surface-800 border border-surface-700 hover:border-yellow-600 rounded-3xl p-7 text-center transition-all group"
+        >
+          <div
+            class="font-display text-5xl font-extrabold text-yellow-400 mb-2 group-hover:scale-110 transition-transform inline-block"
+          >
+            45m
+          </div>
+          <div class="text-slate-300 font-semibold text-sm mb-1">
+            Fast Charge
+          </div>
+          <div class="text-slate-600 text-xs">0 → 80%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 bg-surface-800/30 border-y border-surface-800 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <div class="flex items-center justify-center gap-2 mb-4">
+            <div class="w-4 h-px bg-brand-500"></div>
+            <span
+              class="text-brand-400 text-xs font-semibold uppercase tracking-[.15em]"
+              >Reviews</span
+            >
+            <div class="w-4 h-px bg-brand-500"></div>
+          </div>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold">
+            Loved by <span class="gt">50,000+</span>
+          </h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div
+            class="bg-surface-800 border border-surface-700 hover:border-surface-600 rounded-3xl p-6 transition-colors"
+          >
+            <div class="flex text-yellow-400 text-sm mb-4">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              "The ProX Ultra genuinely changed how I approach my health. The
+              ECG caught an irregular heart rhythm I didn't know about. Worth
+              every single penny."
+            </p>
+            <div
+              class="flex items-center gap-3 pt-4 border-t border-surface-700"
+            >
+              <div
+                class="logo-icon w-9 h-9 rounded-full flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0"
+              >
+                S
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm">Sarah M.</div>
+                <div class="text-slate-600 text-xs">Verified · ProX Ultra</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-surface-800 border border-surface-700 hover:border-surface-600 rounded-3xl p-6 transition-colors"
+          >
+            <div class="flex text-yellow-400 text-sm mb-4">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              "Running a marathon with the ActiveX Sport was a revelation. Live
+              pace coaching kept me on track for my PB. The GPS accuracy is
+              unreal."
+            </p>
+            <div
+              class="flex items-center gap-3 pt-4 border-t border-surface-700"
+            >
+              <div
+                class="w-9 h-9 rounded-full flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0"
+                style="background: linear-gradient(135deg, #0891b2, #2563eb)"
+              >
+                J
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm">James K.</div>
+                <div class="text-slate-600 text-xs">
+                  Verified · ActiveX Sport
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-surface-800 border border-surface-700 hover:border-surface-600 rounded-3xl p-6 transition-colors sm:col-span-2 lg:col-span-1"
+          >
+            <div class="flex text-yellow-400 text-sm mb-4">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              "I own the SlimX Classic and it gets compliments every day. The
+              sapphire glass is stunning and 21-day battery means I never think
+              about charging."
+            </p>
+            <div
+              class="flex items-center gap-3 pt-4 border-t border-surface-700"
+            >
+              <div
+                class="w-9 h-9 rounded-full flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0"
+                style="background: linear-gradient(135deg, #7c3aed, #db2777)"
+              >
+                A
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm">Aria T.</div>
+                <div class="text-slate-600 text-xs">
+                  Verified · SlimX Classic
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="py-24 reveal">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="cta-banner relative bg-gradient-to-br from-brand-900 via-brand-900/80 to-surface-800 border border-brand-800/60 rounded-3xl p-10 sm:p-16 text-center overflow-hidden"
+        >
+          <div
+            class="absolute top-0 right-0 w-64 h-64 bg-brand-600/10 rounded-full blur-3xl pointer-events-none"
+          ></div>
+          <div
+            class="absolute bottom-0 left-0 w-64 h-64 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none"
+          ></div>
+          <div class="relative z-10">
+            <div
+              class="inline-flex items-center gap-2 bg-brand-800/60 border border-brand-700/60 text-cyan-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-6"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block animate-pulse"
+              ></span
+              >Limited Time Offer
+            </div>
+            <h2
+              class="font-display text-4xl sm:text-5xl font-extrabold mb-4 text-white"
+            >
+              Upgrade Your <span class="gt">Lifestyle</span> Today
+            </h2>
+            <p
+              class="text-slate-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed"
+            >
+              Free worldwide shipping. 30-day no-questions-asked returns. 2-year
+              manufacturer warranty.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+              <a
+                href="src/html/collection.html"
+                class="inline-flex items-center gap-2.5 bg-brand-600 hover:bg-brand-500 text-white font-bold px-9 py-4 rounded-2xl transition-all glow-btn text-sm"
+              >
+                Shop the Collection
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+              <a
+                href="/src/html/contact.html"
+                class="inline-flex items-center gap-2.5 bg-surface-800/80 border border-surface-700 text-white font-semibold px-9 py-4 rounded-2xl transition-all text-sm"
+              >
+                Contact
+              </a>
+            </div>
+            <div
+              class="flex flex-wrap justify-center items-center gap-6 pt-8 border-t border-brand-800/60 text-slate-500 text-xs"
+            >
+              <span class="flex items-center gap-1.5"
+                ><svg
+                  class="w-4 h-4 text-green-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  />
+                </svg>
+                Secure Payment</span
+              >
+              <span class="flex items-center gap-1.5"
+                ><svg
+                  class="w-4 h-4 text-brand-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                  />
+                </svg>
+                Free Shipping</span
+              >
+              <span class="flex items-center gap-1.5"
+                ><svg
+                  class="w-4 h-4 text-cyan-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                  />
+                </svg>
+                30-Day Returns</span
+              >
+              <span class="flex items-center gap-1.5"
+                ><svg
+                  class="w-4 h-4 text-yellow-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+                  />
+                </svg>
+                2-Year Warranty</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-950 border-t border-surface-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+          <div class="col-span-2 lg:col-span-2">
+            <a href="index.html" class="flex items-center gap-2.5 mb-4">
+              <div
+                class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+              >
+                <span class="logo-text text-white text-base">X</span>
+              </div>
+              <span class="logo-text text-white"
+                >Bidin <span class="gt">X</span></span
+              >
+            </a>
+            <p class="text-slate-500 text-sm leading-relaxed mb-5 max-w-xs">
+              Premium smartwatches engineered for performance, health, and
+              timeless style.
+            </p>
+            <div class="flex gap-3">
+              <a
+                href="https://web.facebook.com/istad.co"
+                class="w-8 h-8 rounded-xl bg-surface-800 border border-surface-700 flex items-center justify-center text-slate-500 hover:text-white hover:border-brand-600 transition-all text-xs font-bold"
+                ><i class="bi bi-facebook"></i>
+              </a>
+              <a
+                href="https://www.youtube.com/results?search_query=istad"
+                class="w-8 h-8 rounded-xl bg-surface-800 border border-surface-700 flex items-center justify-center text-slate-500 hover:text-white hover:border-brand-600 transition-all text-xs font-bold"
+                ><i class="bi bi-youtube"></i
+              ></a>
+              <a
+                href="https://www.cstad.edu.kh/"
+                class="w-8 h-8 rounded-xl bg-surface-800 border border-surface-700 flex items-center justify-center text-slate-500 hover:text-white hover:border-brand-600 transition-all text-xs font-bold"
+                ><i class="bi bi-google"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-4">Products</div>
+            <ul class="space-y-2.5 text-sm text-slate-500">
+              <li>
+                <a
+                  href="src/html/collection.html"
+                  class="hover:text-white transition-colors"
+                  >Collection</a
+                >
+              </li>
+              <li>
+                <a
+                  href="src/html/features.html"
+                  class="hover:text-white transition-colors"
+                  >Features</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-4">Company</div>
+            <ul class="space-y-2.5 text-sm text-slate-500">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">Blog</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Careers</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-4">Support</div>
+            <ul class="space-y-2.5 text-sm text-slate-500">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Help Center</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="src/html/contact.html"
+                  class="hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-surface-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+          <p class="text-slate-700 text-sm">
+            © 2025 Bidin X. All rights reserved.
+          </p>
+          <div class="flex items-center gap-5 text-slate-700 text-sm">
+            <a href="#" class="hover:text-white transition-colors">Privacy</a>
+            <a href="#" class="hover:text-white transition-colors">Terms</a>
+            <a href="#" class="hover:text-white transition-colors">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 bg-surface-800 border border-green-700/60 text-white text-sm font-medium px-5 py-3.5 rounded-2xl shadow-2xl z-50 hidden transition-all"
+    >
+      <div class="flex items-center gap-2.5">
+        <div
+          class="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center text-white text-xs shrink-0"
+        >
+          ✓
+        </div>
+        <span id="toast-msg">Done!</span>
+      </div>
+    </div>
+
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      function toggleMenu() {
+        document.getElementById("mob-menu").classList.toggle("hidden");
+        document.getElementById("ic-open").classList.toggle("hidden");
+        document.getElementById("ic-close").classList.toggle("hidden");
+      }
+
+      function toggleDark() {
+        const html = document.documentElement;
+        html.classList.toggle("dark");
+        const d = html.classList.contains("dark");
+        document.getElementById("theme-label").textContent = d
+          ? "Dark"
+          : "Light";
+        document.getElementById("theme-icon").innerHTML = d
+          ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>'
+          : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.02 0l-.7-.7M6.34 6.34l-.7-.7M12 5a7 7 0 100 14A7 7 0 0012 5z"/>';
+      }
+
+      let cartN = 0;
+      function addToCart() {
+        cartN++;
+        const c = document.getElementById("cart-count");
+        c.textContent = cartN;
+        c.classList.remove("hidden");
+        c.classList.add("flex");
+        showToast("Added to wishlist! ♥");
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        t.classList.remove("hidden");
+        setTimeout(() => t.classList.add("hidden"), 2800);
+      }
+
+      window.addEventListener("scroll", () => {
+        document.getElementById("navbar").style.boxShadow =
+          window.scrollY > 20 ? "0 4px 30px rgba(0,0,0,.35)" : "none";
+      });
+    </script>
+  </body>
+</html>

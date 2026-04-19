@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Features — Bidin X</title>
+    <meta
+      name="description"
+      content="Explore all the advanced features of Bidin X smartwatches — health tracking, GPS, battery life, and more."
+    />
+    <link rel="stylesheet" href="/src/output.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Syne", sans-serif;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #60a5fa, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .gt {
+        background: linear-gradient(135deg, #60a5fa, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #3b82f6, #22d3ee);
+        transition: width 0.3s;
+        border-radius: 2px;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .feature-card {
+        transition: all 0.3s;
+      }
+      .feature-card:hover {
+        transform: translateY(-4px);
+      }
+      .spec-bar {
+        transition: width 1.2s ease;
+      }
+
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 10px;
+      }
+
+      /* Always-blue buttons — same as collection.html */
+      .logo-icon {
+        background: linear-gradient(
+          135deg,
+          #2563eb,
+          #3b82f6,
+          #22d3ee
+        ) !important;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.45) !important;
+      }
+      .logo-text {
+        font-family: "Syne", sans-serif !important;
+        font-weight: 800 !important;
+        font-size: 1.125rem !important;
+        letter-spacing: -0.025em !important;
+      }
+      .nav-login-btn,
+      a.nav-login-btn,
+      .mob-login-btn,
+      a.mob-login-btn {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+      }
+      .nav-login-btn:hover,
+      .mob-login-btn:hover {
+        background-color: #3b82f6 !important;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <!-- ══════════ NAVBAR ══════════ -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-2xl border-b"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-[68px]">
+          <a
+            href="/index.html"
+            class="flex items-center gap-2.5 shrink-0 group"
+          >
+            <div
+              class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shrink-0"
+            >
+              <span class="logo-text" style="color: #fff; font-size: 1rem"
+                >X</span
+              >
+            </div>
+            <span class="logo-text logo-name"
+              >Bidin <span class="gt">X</span></span
+            >
+          </a>
+          <ul class="hidden md:flex items-center gap-7">
+            <li>
+              <a
+                href="/index.html"
+                class="nav-link text-sm font-medium transition-colors nav-inactive"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="/src/html/collection.html"
+                class="nav-link text-sm font-medium transition-colors nav-inactive"
+                >Collection</a
+              >
+            </li>
+            <li>
+              <a
+                href="/src/html/features.html"
+                class="nav-link active text-sm font-medium transition-colors nav-active"
+                >Features</a
+              >
+            </li>
+            <li>
+              <a
+                href="/src/html/contact.html"
+                class="nav-link text-sm font-medium transition-colors nav-inactive"
+                >Contact</a
+              >
+            </li>
+          </ul>
+          <div class="flex items-center gap-2.5">
+            <button
+              onclick="toggleDark()"
+              id="dark-btn"
+              aria-label="Toggle dark mode"
+              class="hidden md:flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-xl transition-all border nav-util-btn"
+            >
+              <svg
+                id="theme-icon"
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
+                />
+              </svg>
+              <span id="theme-label">Dark</span>
+            </button>
+            <a
+              id="cart-btn"
+              href="/src/html/addtocard.html"
+              aria-label="Cart"
+              class="relative hidden md:flex w-9 h-9 rounded-xl border items-center justify-center transition-all nav-util-btn"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+              <span
+                id="cart-count"
+                class="absolute -top-1.5 -right-1.5 hidden w-4 h-4 rounded-full bg-brand-500 text-[9px] font-bold items-center justify-center"
+                style="color: #fff"
+                >0</span
+              >
+            </a>
+            <a
+              href="/src/html/login.html"
+              class="nav-login-btn hidden md:inline-flex items-center gap-1.5 text-sm font-semibold px-5 py-2 rounded-xl shadow-md"
+              >Login</a
+            >
+            <button
+              onclick="toggleMenu()"
+              class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center transition-all border nav-util-btn"
+              aria-label="Menu"
+            >
+              <svg
+                id="ic-open"
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <svg
+                id="ic-close"
+                class="w-4 h-4 hidden"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile drawer -->
+      <div id="mob-menu" class="hidden md:hidden border-t px-4 pb-5 pt-3">
+        <a
+          href="/index.html"
+          class="mob-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all"
+          >Home</a
+        >
+        <a
+          href="/src/html/collection.html"
+          class="mob-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all"
+          >Collection</a
+        >
+        <a
+          href="/src/html/features.html"
+          class="mob-link-active flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all"
+          >Features</a
+        >
+        <a
+          href="/src/html/contact.html"
+          class="mob-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all"
+          >Contact</a
+        >
+        <div class="flex gap-2 pt-3 border-t mt-2 mob-footer-div">
+          <button
+            onclick="toggleDark()"
+            class="flex-1 text-xs font-medium px-3 py-2.5 rounded-xl transition-all border nav-util-btn"
+          >
+            🌙 Toggle
+          </button>
+          <a
+            href="/src/html/login.html"
+            class="mob-login-btn flex-1 text-center text-sm font-semibold px-3 py-2.5 rounded-xl transition-all"
+            >Login →</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- ══════════ HERO ══════════ -->
+    <div id="hero-strip" class="pt-24 pb-16 border-b text-center">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          id="hero-badge"
+          class="inline-flex items-center gap-2 text-cyan-400 text-xs font-semibold px-3 py-1 rounded-full mb-5 border"
+        >
+          ⚡️ Advanced Technology
+        </div>
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4"
+        >
+          Built to <span class="gradient-text">Perform</span>
+        </h1>
+        <p class="section-sub text-lg leading-relaxed">
+          Every Bidin X watch is packed with cutting-edge sensors and
+          intelligent software to keep you at your best, every day.
+        </p>
+      </div>
+    </div>
+
+    <!-- Main features of grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-3">
+          What's Inside <span class="gradient-text">Every Watch</span>
+        </h2>
+        <p class="section-sub max-w-xl mx-auto text-sm">
+          Core features across all Bidin X models.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Heart Rate -->
+        <div class="feature-card rounded-2xl p-6 border card-el">
+          <div
+            class="icon-el w-12 h-12 rounded-xl flex items-center justify-center mb-4 border"
+            data-color="blue"
+          >
+            <svg
+              class="w-6 h-6 text-blue-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+              />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 card-heading">
+            Advanced Heart Rate
+          </h3>
+          <p class="text-sm leading-relaxed section-sub">
+            Continuous 24/7 optical heart rate monitoring with irregular rhythm
+            alerts and resting HR trends.
+          </p>
+          <div class="mt-4 pt-4 border-t card-divider">
+            <div class="flex justify-between text-xs section-sub mb-1">
+              <span>Accuracy</span><span class="text-green-400">98.2%</span>
+            </div>
+            <div class="h-1.5 rounded-full overflow-hidden bar-track">
+              <div
+                class="h-full bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full spec-bar"
+                style="width: 98%"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GPS -->
+        <div class="feature-card rounded-2xl p-6 border card-el">
+          <div
+            class="icon-el w-12 h-12 rounded-xl flex items-center justify-center mb-4 border"
+            data-color="cyan"
+          >
+            <svg
+              class="w-6 h-6 text-cyan-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 card-heading">
+            Built-in GPS
+          </h3>
+          <p class="text-sm leading-relaxed section-sub">
+            Multi-band GPS + GLONASS + Galileo for pinpoint tracking on runs,
+            hikes, and cycling routes.
+          </p>
+          <div class="mt-4 pt-4 border-t card-divider">
+            <div class="flex justify-between text-xs section-sub mb-1">
+              <span>Precision</span><span class="text-cyan-400">±1.5m</span>
+            </div>
+            <div class="h-1.5 rounded-full overflow-hidden bar-track">
+              <div
+                class="h-full bg-gradient-to-r from-cyan-600 to-blue-400 rounded-full spec-bar"
+                style="width: 95%"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Battery -->
+        <div class="feature-card rounded-2xl p-6 border card-el">
+          <div
+            class="icon-el w-12 h-12 rounded-xl flex items-center justify-center mb-4 border"
+            data-color="blue"
+          >
+            <svg
+              class="w-6 h-6 text-blue-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 card-heading">
+            Long Battery Life
+          </h3>
+          <p class="text-sm leading-relaxed section-sub">
+            From 7 days on Sport models to 21 days on TitanX. Fast charging gets
+            you to 80% in 45 minutes.
+          </p>
+          <div class="mt-4 pt-4 border-t card-divider">
+            <div class="flex justify-between text-xs section-sub mb-1">
+              <span>Max Battery</span
+              ><span class="text-yellow-400">21 days</span>
+            </div>
+            <div class="h-1.5 rounded-full overflow-hidden bar-track">
+              <div
+                class="h-full bg-gradient-to-r from-yellow-500 to-orange-400 rounded-full spec-bar"
+                style="width: 100%"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SpO2 -->
+        <div class="feature-card rounded-2xl p-6 border card-el">
+          <div
+            class="icon-el w-12 h-12 rounded-xl flex items-center justify-center mb-4 border"
+            data-color="green"
+          >
+            <svg
+              class="w-6 h-6 text-green-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 card-heading">
+            Blood Oxygen (SpO2)
+          </h3>
+          <p class="text-sm leading-relaxed section-sub">
+            Continuous SpO2 monitoring during sleep and on-demand readings
+            throughout the day for altitude and wellness.
+          </p>
+          <div class="mt-4 pt-4 border-t card-divider">
+            <div class="flex justify-between text-xs section-sub mb-1">
+              <span>Sensor Accuracy</span
+              ><span class="text-green-400">±1%</span>
+            </div>
+            <div class="h-1.5 rounded-full overflow-hidden bar-track">
+              <div
+                class="h-full bg-gradient-to-r from-green-600 to-teal-400 rounded-full spec-bar"
+                style="width: 92%"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Water -->
+        <div class="feature-card rounded-2xl p-6 border card-el">
+          <div
+            class="icon-el w-12 h-12 rounded-xl flex items-center justify-center mb-4 border"
+            data-color="blue"
+          >
+            <svg
+              class="w-6 h-6 text-blue-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+              />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 card-heading">
+            5ATM Water Resistance
+          </h3>
+          <p class="text-sm leading-relaxed section-sub">
+            Certified 5ATM water resistance for swimming, surfing, and rain.
+            Safe up to 50 meters depth.
+          </p>
+          <div class="mt-4 pt-4 border-t card-divider">
+            <div class="flex justify-between text-xs section-sub mb-1">
+              <span>Water Depth</span><span class="text-blue-400">50m</span>
+            </div>
+            <div class="h-1.5 rounded-full overflow-hidden bar-track">
+              <div
+                class="h-full bg-gradient-to-r from-blue-600 to-indigo-400 rounded-full spec-bar"
+                style="width: 85%"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sleep -->
+        <div class="feature-card rounded-2xl p-6 border card-el">
+          <div
+            class="icon-el w-12 h-12 rounded-xl flex items-center justify-center mb-4 border"
+            data-color="violet"
+          >
+            <svg
+              class="w-6 h-6 text-violet-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+              />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 card-heading">
+            Sleep Tracking
+          </h3>
+          <p class="text-sm leading-relaxed section-sub">
+            Deep, light, REM sleep stages with sleep score, snoring detection,
+            and personalized sleep coaching.
+          </p>
+          <div class="mt-4 pt-4 border-t card-divider">
+            <div class="flex justify-between text-xs section-sub mb-1">
+              <span>Sleep Stages</span
+              ><span class="text-violet-400">5 tracked</span>
+            </div>
+            <div class="h-1.5 rounded-full overflow-hidden bar-track">
+              <div
+                class="h-full bg-gradient-to-r from-violet-600 to-purple-400 rounded-full spec-bar"
+                style="width: 88%"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Display section -->
+    <section id="display-section" class="border-y py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div
+              class="text-brand-400 text-xs font-semibold uppercase tracking-widest mb-3"
+            >
+              Display Technology
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-4">
+              Stunning <span class="gradient-text">AMOLED</span> Display
+            </h2>
+            <p class="leading-relaxed mb-6 section-sub">
+              Crystal-clear 1.4" AMOLED display with 450 nits peak brightness,
+              always-on mode, and 60Hz refresh. Visible in direct sunlight,
+              stunning in the dark.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-3 text-sm card-heading">
+                <span
+                  class="w-5 h-5 rounded-full bg-blue-900/60 border border-blue-800 flex items-center justify-center text-blue-400 text-xs shrink-0"
+                  >✓</span
+                >450 nits brightness
+              </li>
+              <li class="flex items-center gap-3 text-sm card-heading">
+                <span
+                  class="w-5 h-5 rounded-full bg-blue-900/60 border border-blue-800 flex items-center justify-center text-blue-400 text-xs shrink-0"
+                  >✓</span
+                >Always-on display mode
+              </li>
+              <li class="flex items-center gap-3 text-sm card-heading">
+                <span
+                  class="w-5 h-5 rounded-full bg-blue-900/60 border border-blue-800 flex items-center justify-center text-blue-400 text-xs shrink-0"
+                  >✓</span
+                >Corning Gorilla Glass 3
+              </li>
+              <li class="flex items-center gap-3 text-sm card-heading">
+                <span
+                  class="w-5 h-5 rounded-full bg-blue-900/60 border border-blue-800 flex items-center justify-center text-blue-400 text-xs shrink-0"
+                  >✓</span
+                >1000+ watch faces
+              </li>
+            </ul>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="stat-card rounded-2xl p-5 text-center border card-el">
+              <div
+                class="font-display text-3xl font-extrabold gradient-text mb-1"
+              >
+                1.4"
+              </div>
+              <div class="text-xs section-sub">Screen Size</div>
+            </div>
+            <div class="stat-card rounded-2xl p-5 text-center border card-el">
+              <div
+                class="font-display text-3xl font-extrabold gradient-text mb-1"
+              >
+                454px
+              </div>
+              <div class="text-xs section-sub">Resolution</div>
+            </div>
+            <div class="stat-card rounded-2xl p-5 text-center border card-el">
+              <div
+                class="font-display text-3xl font-extrabold gradient-text mb-1"
+              >
+                450
+              </div>
+              <div class="text-xs section-sub">Nits Brightness</div>
+            </div>
+            <div class="stat-card rounded-2xl p-5 text-center border card-el">
+              <div
+                class="font-display text-3xl font-extrabold gradient-text mb-1"
+              >
+                60Hz
+              </div>
+              <div class="text-xs section-sub">Refresh Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Health section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-3">
+          <span class="gradient-text">Health</span> at Its Core
+        </h2>
+        <p class="section-sub text-sm max-w-xl mx-auto">
+          Medical-grade sensors give you real insights into your health.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div
+          class="health-card rounded-2xl p-4 text-center border transition-colors card-el"
+        >
+          <div class="text-2xl mb-2">❤️</div>
+          <div class="font-display font-bold text-sm card-heading">
+            Heart Rate
+          </div>
+          <div class="text-xs mt-0.5 section-sub">24/7</div>
+        </div>
+        <div
+          class="health-card rounded-2xl p-4 text-center border transition-colors card-el"
+        >
+          <div class="text-2xl mb-2">🩸</div>
+          <div class="font-display font-bold text-sm card-heading">SpO2</div>
+          <div class="text-xs mt-0.5 section-sub">Continuous</div>
+        </div>
+        <div
+          class="health-card rounded-2xl p-4 text-center border transition-colors card-el"
+        >
+          <div class="text-2xl mb-2">⚡️</div>
+          <div class="font-display font-bold text-sm card-heading">ECG</div>
+          <div class="text-xs mt-0.5 section-sub">On demand</div>
+        </div>
+        <div
+          class="health-card rounded-2xl p-4 text-center border transition-colors card-el"
+        >
+          <div class="text-2xl mb-2">😴</div>
+          <div class="font-display font-bold text-sm card-heading">Sleep</div>
+          <div class="text-xs mt-0.5 section-sub">5 stages</div>
+        </div>
+        <div
+          class="health-card rounded-2xl p-4 text-center border transition-colors card-el"
+        >
+          <div class="text-2xl mb-2">🧘</div>
+          <div class="font-display font-bold text-sm card-heading">Stress</div>
+          <div class="text-xs mt-0.5 section-sub">Realtime</div>
+        </div>
+        <div
+          class="health-card rounded-2xl p-4 text-center border transition-colors card-el"
+        >
+          <div class="text-2xl mb-2">🔥</div>
+          <div class="font-display font-bold text-sm card-heading">
+            Calories
+          </div>
+          <div class="text-xs mt-0.5 section-sub">Active + rest</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta-section" class="py-16 border-y text-center">
+      <div class="max-w-2xl mx-auto px-4">
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-4">
+          Experience All <span class="gradient-text">These Features</span>
+        </h2>
+        <p class="section-sub mb-8">
+          Try it for 30 days — full refund guaranteed if you're not amazed.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a
+            href="/src/html/collection.html"
+            class="bg-blue-600 hover:bg-blue-500 font-semibold px-8 py-3 rounded-xl transition-colors"
+            style="color: #fff"
+            >Shop Now</a
+          >
+          <a
+            href="/src/html/contact.html"
+            id="cta-compare"
+            class="border font-semibold px-8 py-3 rounded-xl transition-colors cta-compare-btn"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="site-footer" class="border-t">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+          <div class="col-span-2 lg:col-span-2">
+            <a href="index.html" class="flex items-center gap-2.5 mb-4">
+              <div
+                class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+              >
+                <span class="logo-text" style="color: #fff; font-size: 1rem"
+                  >X</span
+                >
+              </div>
+              <span class="logo-text logo-name"
+                >Bidin <span class="gt">X</span></span
+              >
+            </a>
+            <p class="text-sm leading-relaxed mb-5 max-w-xs section-sub">
+              Premium smartwatches engineered for performance, health, and
+              timeless style.
+            </p>
+            <div class="flex gap-3">
+              <a
+                href="https://web.facebook.com/istad.co"
+                class="social-icon w-8 h-8 rounded-xl border flex items-center justify-center transition-all text-xs font-bold"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a
+                href="https://www.youtube.com/results?search_query=istad"
+                class="social-icon w-8 h-8 rounded-xl border flex items-center justify-center transition-all text-xs font-bold"
+                ><i class="bi bi-youtube"></i
+              ></a>
+              <a
+                href="https://www.cstad.edu.kh/"
+                class="social-icon w-8 h-8 rounded-xl border flex items-center justify-center transition-all text-xs font-bold"
+                ><i class="bi bi-google"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-4 card-heading">
+              Products
+            </div>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <a
+                  href="src/html/collection.html"
+                  class="transition-colors footer-link"
+                  >Collection</a
+                >
+              </li>
+              <li>
+                <a
+                  href="src/html/features.html"
+                  class="transition-colors footer-link"
+                  >Features</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-4 card-heading">
+              Company
+            </div>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <a href="#" class="transition-colors footer-link">About Us</a>
+              </li>
+              <li>
+                <a href="#" class="transition-colors footer-link">Blog</a>
+              </li>
+              <li>
+                <a href="#" class="transition-colors footer-link">Careers</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-4 card-heading">
+              Support
+            </div>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <a href="#" class="transition-colors footer-link"
+                  >Help Center</a
+                >
+              </li>
+              <li>
+                <a
+                  href="src/html/contact.html"
+                  class="transition-colors footer-link"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          id="footer-bottom"
+          class="border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+          <p class="text-sm footer-link">
+            © 2025 Bidin X. All rights reserved.
+          </p>
+          <div class="flex items-center gap-5 text-sm">
+            <a href="#" class="transition-colors footer-link">Privacy</a>
+            <a href="#" class="transition-colors footer-link">Terms</a>
+            <a href="#" class="transition-colors footer-link">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 border border-green-700/60 text-sm font-medium px-5 py-3.5 rounded-2xl shadow-2xl z-50 hidden transition-all"
+      style="color: #fff"
+    >
+      <div class="flex items-center gap-2.5">
+        <div
+          class="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center text-xs shrink-0"
+          style="color: #fff"
+        >
+          ✓
+        </div>
+        <span id="toast-msg">Done!</span>
+      </div>
+    </div>
+
+    <script>
+      //  EXACT SAME PATTERN AS collection.html
+      // Colors computed by JS so they apply instantly on toggle,
+      // no reliance on compiled Tailwind CSS class overrides.
+
+      const D = () => document.documentElement.classList.contains("dark");
+
+      const C = {
+        // backgrounds
+        body: () => (D() ? "#0f172a" : "#f0f4ff"),
+        nav: () => (D() ? "rgba(15,23,42,.75)" : "rgba(255,255,255,.92)"),
+        navBdr: () => (D() ? "#1e293b" : "#dde3f0"),
+        card: () => (D() ? "#1e293b" : "#ffffff"),
+        cardInner: () => (D() ? "#0f172a" : "#eef1f8"),
+        hero: () =>
+          D()
+            ? "linear-gradient(to bottom,#030712,#0f172a)"
+            : "linear-gradient(to bottom,#dde3f0,#eef1f8)",
+        heroBdr: () => (D() ? "#1e293b" : "#c8d0e0"),
+        display: () => (D() ? "#1e293b" : "#ffffff"),
+        displayBdr: () => (D() ? "#334155" : "#c8d0e0"),
+        cta: () =>
+          D()
+            ? "linear-gradient(to right,#1e3a8a,#1e293b,#0f172a)"
+            : "linear-gradient(135deg,#1e3a8a,#1e40af,#1d4ed8)",
+        ctaBdr: () => (D() ? "#334155" : "rgba(59,130,246,.3)"),
+        footer: () => (D() ? "#030712" : "#e4eaf7"),
+        footerBdr: () => (D() ? "#1e293b" : "#dde3f0"),
+        mob: () => (D() ? "#0f172a" : "#ffffff"),
+        mobBdr: () => (D() ? "#1e293b" : "#dde3f0"),
+        toast: () => (D() ? "#1e293b" : "#1e293b"),
+        // borders
+        bdr: () => (D() ? "#334155" : "#c8d0e0"),
+        track: () => (D() ? "#334155" : "#d1d9ea"),
+        // text
+        text: () => (D() ? "#ffffff" : "#0f172a"),
+        muted: () => (D() ? "#94a3b8" : "#5e6e90"),
+        faint: () => (D() ? "#64748b" : "#8a9abf"),
+        // util buttons (dark toggle, cart)
+        utilBg: () => (D() ? "#1e293b" : "#ffffff"),
+        utilBdr: () => (D() ? "#334155" : "#c8d0e0"),
+        utilTxt: () => (D() ? "#94a3b8" : "#4b5a7a"),
+        // social
+        socialBg: () => (D() ? "#1e293b" : "#ffffff"),
+        socialBdr: () => (D() ? "#334155" : "#c8d0e0"),
+        socialTxt: () => (D() ? "#64748b" : "#4b5a7a"),
+        // icon badge fills per color
+        iconBg: (col) => {
+          const dark = {
+            blue: "rgba(30,58,138,.5)",
+            cyan: "rgba(22,78,99,.3)",
+            green: "rgba(20,83,45,.3)",
+            violet: "rgba(76,29,149,.3)",
+          };
+          const light = {
+            blue: "#dbeafe",
+            cyan: "#cffafe",
+            green: "#dcfce7",
+            violet: "#ede9fe",
+          };
+          return D() ? dark[col] : light[col];
+        },
+        iconBdr: (col) => {
+          const dark = {
+            blue: "rgba(30,64,175,.5)",
+            cyan: "rgba(22,78,99,.3)",
+            green: "rgba(20,83,45,.3)",
+            violet: "rgba(76,29,149,.3)",
+          };
+          const light = {
+            blue: "#bfdbfe",
+            cyan: "#a5f3fc",
+            green: "#bbf7d0",
+            violet: "#ddd6fe",
+          };
+          return D() ? dark[col] : light[col];
+        },
+      };
+
+      function applyTheme() {
+        const dark = D();
+
+        // body
+        document.body.style.background = C.body();
+        document.body.style.color = C.text();
+
+        // navbar
+        const nav = document.getElementById("navbar");
+        nav.style.background = C.nav();
+        nav.style.borderColor = C.navBdr();
+
+        // mobile drawer
+        const mob = document.getElementById("mob-menu");
+        mob.style.background = C.mob();
+        mob.style.borderColor = C.mobBdr();
+        document
+          .querySelectorAll(".mob-footer-div")
+          .forEach((el) => (el.style.borderColor = C.mobBdr()));
+
+        // nav links
+        document
+          .querySelectorAll(".nav-inactive")
+          .forEach((el) => (el.style.color = C.muted()));
+        document
+          .querySelectorAll(".nav-active")
+          .forEach((el) => (el.style.color = C.text()));
+
+        // mobile links
+        document
+          .querySelectorAll(".mob-link")
+          .forEach((el) => (el.style.color = C.muted()));
+        document.querySelectorAll(".mob-link-active").forEach((el) => {
+          el.style.color = C.text();
+          el.style.background = C.card();
+        });
+
+        // logo names
+        document
+          .querySelectorAll(".logo-name")
+          .forEach((el) => (el.style.color = C.text()));
+
+        // util buttons (dark toggle, cart, mobile menu btn)
+        document.querySelectorAll(".nav-util-btn").forEach((el) => {
+          el.style.background = C.utilBg();
+          el.style.borderColor = C.utilBdr();
+          el.style.color = C.utilTxt();
+        });
+
+        // hero strip
+        const hero = document.getElementById("hero-strip");
+        hero.style.background = C.hero();
+        hero.style.borderColor = C.heroBdr();
+
+        // hero badge
+        const hb = document.getElementById("hero-badge");
+        hb.style.background = "rgba(8,145,178,.1)";
+        hb.style.borderColor = dark
+          ? "rgba(22,78,99,.4)"
+          : "rgba(8,145,178,.3)";
+
+        // muted text
+        document
+          .querySelectorAll(".section-sub")
+          .forEach((el) => (el.style.color = C.muted()));
+
+        // feature & health cards
+        document.querySelectorAll(".card-el").forEach((el) => {
+          el.style.background = C.card();
+          el.style.borderColor = C.bdr();
+        });
+
+        // card headings
+        document
+          .querySelectorAll(".card-heading")
+          .forEach((el) => (el.style.color = C.text()));
+
+        // card inner dividers
+        document
+          .querySelectorAll(".card-divider")
+          .forEach((el) => (el.style.borderColor = C.bdr()));
+
+        // progress bar tracks
+        document
+          .querySelectorAll(".bar-track")
+          .forEach((el) => (el.style.background = C.track()));
+
+        // icon badges
+        document.querySelectorAll(".icon-el").forEach((el) => {
+          const col = el.getAttribute("data-color");
+          el.style.background = C.iconBg(col);
+          el.style.borderColor = C.iconBdr(col);
+        });
+
+        // display section
+        const ds = document.getElementById("display-section");
+        ds.style.background = C.display();
+        ds.style.borderColor = C.displayBdr();
+
+        // stat cards inside display (inner bg)
+        document.querySelectorAll(".stat-card").forEach((el) => {
+          el.style.background = C.cardInner();
+          el.style.borderColor = C.bdr();
+        });
+
+        // CTA section
+        const cta = document.getElementById("cta-section");
+        cta.style.background = C.cta();
+        cta.style.borderColor = C.ctaBdr();
+
+        // CTA sub text always white (dark gradient bg in both modes)
+        document
+          .querySelectorAll("#cta-section .section-sub")
+          .forEach((el) => (el.style.color = "rgba(255,255,255,.75)"));
+
+        // CTA compare button
+        const compare = document.getElementById("cta-compare");
+        compare.style.borderColor = dark ? "#334155" : "rgba(255,255,255,.35)";
+        compare.style.color = "#ffffff";
+        compare.style.background = dark
+          ? "rgba(30,41,59,.8)"
+          : "rgba(255,255,255,.12)";
+
+        // footer
+        const footer = document.getElementById("site-footer");
+        footer.style.background = C.footer();
+        footer.style.borderColor = C.footerBdr();
+        document.getElementById("footer-bottom").style.borderColor =
+          C.footerBdr();
+
+        // social icons
+        document.querySelectorAll(".social-icon").forEach((el) => {
+          el.style.background = C.socialBg();
+          el.style.borderColor = C.socialBdr();
+          el.style.color = C.socialTxt();
+        });
+
+        // footer links
+        document
+          .querySelectorAll(".footer-link")
+          .forEach((el) => (el.style.color = C.faint()));
+
+        // toast
+        document.getElementById("toast").style.background = C.toast();
+
+        // theme icon + label
+        document.getElementById("theme-label").textContent = dark
+          ? "Dark"
+          : "Light";
+        document.getElementById("theme-icon").innerHTML = dark
+          ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>'
+          : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.02 0l-.7-.7M6.34 6.34l-.7-.7M12 5a7 7 0 100 14A7 7 0 0012 5z"/>';
+
+        // scrollbar color
+        const style =
+          document.getElementById("sb-style") ||
+          (() => {
+            const s = document.createElement("style");
+            s.id = "sb-style";
+            document.head.appendChild(s);
+            return s;
+          })();
+        style.textContent = dark
+          ? "::-webkit-scrollbar-track{background:#0f172a}::-webkit-scrollbar-thumb{background:#334155}"
+          : "::-webkit-scrollbar-track{background:#eef1f8}::-webkit-scrollbar-thumb{background:#c8d0e0}";
+      }
+
+      function toggleDark() {
+        document.documentElement.classList.toggle("dark");
+        applyTheme();
+      }
+
+      function toggleMenu() {
+        document.getElementById("mob-menu").classList.toggle("hidden");
+        document.getElementById("ic-open").classList.toggle("hidden");
+        document.getElementById("ic-close").classList.toggle("hidden");
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        t.classList.remove("hidden");
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.add("hidden"), 2800);
+      }
+
+      window.addEventListener("scroll", () => {
+        document.getElementById("navbar").style.boxShadow =
+          window.scrollY > 20 ? "0 4px 30px rgba(0,0,0,.35)" : "none";
+      });
+
+      applyTheme();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collection — Bidin X</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                400: "#60a5fa",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                800: "#1e40af",
+                900: "#1e3a8a",
+              },
+              surface: {
+                950: "#030712",
+                900: "#0f172a",
+                800: "#1e293b",
+                700: "#334155",
+                600: "#475569",
+              },
+            },
+            fontFamily: { display: ["Syne", "sans-serif"] },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Syne", sans-serif;
+      }
+      .gt {
+        background: linear-gradient(135deg, #60a5fa, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #3b82f6, #22d3ee);
+        transition: width 0.3s;
+        border-radius: 2px;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+      .card-lift {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .card-lift:hover {
+        transform: translateY(-5px);
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 10px;
+      }
+      .logo-icon {
+        background: linear-gradient(
+          135deg,
+          #2563eb,
+          #3b82f6,
+          #22d3ee
+        ) !important;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.45) !important;
+      }
+      .logo-text {
+        font-family: "Syne", sans-serif !important;
+        font-weight: 800 !important;
+        font-size: 1.125rem !important;
+        letter-spacing: -0.025em !important;
+      }
+      .filter-pills-row {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        flex-wrap: nowrap;
+      }
+      .filter-pills-row::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-pill {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .filter-bar-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+      }
+      .filter-bar-row2 {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .filter-bar-row2 .filter-pills-row {
+        flex: 1;
+        min-width: 0;
+      }
+      .filter-bar-row2 select {
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        .filter-bar-inner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
+        .filter-bar-row2 {
+          flex: 1;
+          min-width: 0;
+          justify-content: flex-end;
+        }
+      }
+      .list-card {
+        display: flex;
+        flex-direction: row;
+        overflow: hidden;
+      }
+      .list-card-img {
+        width: 130px;
+        min-width: 130px;
+        min-height: 150px;
+        position: relative;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .list-card-body {
+        flex: 1;
+        min-width: 0;
+        padding: 0.875rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+      .list-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-top: 0.625rem;
+        margin-top: 0.625rem;
+        flex-wrap: wrap;
+      }
+      .list-card-footer .price-block {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        min-width: 0;
+      }
+      .list-card-body h3 {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .list-card-tags {
+        display: flex;
+        gap: 0.375rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        flex-wrap: nowrap;
+        padding-bottom: 1px;
+      }
+      .list-card-tags::-webkit-scrollbar {
+        display: none;
+      }
+      .list-card-tags span {
+        flex-shrink: 0;
+      }
+      .page-header {
+        padding-top: 5.5rem;
+        padding-bottom: 1.75rem;
+      }
+      @media (min-width: 640px) {
+        .page-header {
+          padding-top: 6rem;
+          padding-bottom: 2.5rem;
+        }
+      }
+      .search-box {
+        width: 100%;
+      }
+      @media (min-width: 640px) {
+        .search-box {
+          max-width: 280px;
+        }
+      }
+
+      /* LIGHT MODE — scoped only */
+      html:not(.dark) body {
+        background: #f0f4ff !important;
+        color: #0f172a !important;
+      }
+      html:not(.dark) nav {
+        background: rgba(255, 255, 255, 0.95) !important;
+        border-color: #dde3f0 !important;
+      }
+      html:not(.dark) #mob-menu {
+        background: #ffffff !important;
+        border-color: #dde3f0 !important;
+      }
+      html:not(.dark) nav .nav-link {
+        color: #4b5a7a;
+      }
+      html:not(.dark) nav .nav-link:hover {
+        color: #0f172a;
+      }
+      html:not(.dark) nav .nav-link.active {
+        color: #0f172a !important;
+      }
+      html:not(.dark) .logo-name {
+        color: #0f172a !important;
+      }
+      html:not(.dark) #dark-btn {
+        background: #ffffff !important;
+        border-color: #c8d0e0 !important;
+        color: #4b5a7a !important;
+      }
+      html:not(.dark) #cart-btn {
+        background: #ffffff !important;
+        border-color: #c8d0e0 !important;
+        color: #4b5a7a !important;
+      }
+      html:not(.dark) .bg-surface-950 {
+        background: #dde3f0 !important;
+      }
+      html:not(.dark) .bg-surface-900 {
+        background: #eef1f8 !important;
+      }
+      html:not(.dark) .bg-surface-800 {
+        background: #ffffff !important;
+      }
+      html:not(.dark) .bg-surface-700 {
+        background: #d1d9ea !important;
+      }
+      html:not(.dark) .border-surface-800 {
+        border-color: #dde3f0 !important;
+      }
+      html:not(.dark) .border-surface-700 {
+        border-color: #c8d0e0 !important;
+      }
+      html:not(.dark) .text-slate-300 {
+        color: #2a3550 !important;
+      }
+      html:not(.dark) .text-slate-400 {
+        color: #4b5a7a !important;
+      }
+      html:not(.dark) .text-slate-500 {
+        color: #5e6e90 !important;
+      }
+      html:not(.dark) .text-slate-600 {
+        color: #7a8aaa !important;
+      }
+      html:not(.dark) .text-slate-700 {
+        color: #8a9abf !important;
+      }
+      html:not(.dark) .page-header {
+        background: linear-gradient(to bottom, #dde3f0, #eef1f8) !important;
+        border-color: #c8d0e0 !important;
+      }
+      html:not(.dark) .heading-word {
+        color: #0f172a !important;
+      }
+      html:not(.dark) .filter-bar {
+        background: rgba(240, 244, 255, 0.97) !important;
+        border-color: #c8d0e0 !important;
+      }
+      html:not(.dark) .search-box {
+        background: #ffffff !important;
+        border-color: #c8d0e0 !important;
+      }
+      html:not(.dark) .search-box input {
+        color: #0f172a !important;
+      }
+      html:not(.dark) .search-box input::placeholder {
+        color: #94a3b8 !important;
+      }
+      html:not(.dark) .filter-pill {
+        background: #ffffff !important;
+        border-color: #c8d0e0 !important;
+        color: #4b5a7a !important;
+      }
+      html:not(.dark) .filter-pill.active {
+        background: #2563eb !important;
+        border-color: #2563eb !important;
+        color: #ffffff !important;
+      }
+      html:not(.dark) select {
+        background: #ffffff !important;
+        border-color: #c8d0e0 !important;
+        color: #4b5a7a !important;
+      }
+      html:not(.dark) .card-lift {
+        box-shadow: 0 2px 12px rgba(30, 64, 175, 0.08);
+      }
+      html:not(.dark) .card-lift:hover {
+        box-shadow: 0 12px 28px rgba(30, 64, 175, 0.14) !important;
+      }
+      html:not(.dark) footer {
+        background: #e4eaf7 !important;
+        border-color: #dde3f0 !important;
+      }
+      html:not(.dark) footer .text-slate-500 {
+        color: #5e6e90 !important;
+      }
+      html:not(.dark) footer .text-slate-700 {
+        color: #8a9abf !important;
+      }
+      html:not(.dark) footer .font-bold {
+        color: #0f172a !important;
+      }
+      html:not(.dark) ::-webkit-scrollbar-track {
+        background: #eef1f8;
+      }
+      html:not(.dark) ::-webkit-scrollbar-thumb {
+        background: #c8d0e0;
+      }
+      /* Always-blue buttons */
+      .nav-login-btn,
+      a.nav-login-btn,
+      .mob-login-btn,
+      a.mob-login-btn {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+      }
+      .nav-login-btn:hover,
+      .mob-login-btn:hover {
+        background-color: #3b82f6 !important;
+      }
+      .add-cart-btn {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+      }
+      .add-cart-btn:hover {
+        background-color: #3b82f6 !important;
+      }
+      .view-btn-on {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+      }
+    </style>
+  </head>
+  <body class="bg-surface-900 text-white min-h-screen">
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-surface-900/75 backdrop-blur-2xl border-b border-surface-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-[68px]">
+          <a
+            href="/index.html"
+            class="flex items-center gap-2.5 shrink-0 group"
+          >
+            <div
+              class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shrink-0"
+            >
+              <span class="logo-text" style="color: #fff; font-size: 1rem"
+                >X</span
+              >
+            </div>
+            <span class="logo-text logo-name" style="color: #fff"
+              >Bidin <span class="gt">X</span></span
+            >
+          </a>
+          <ul class="hidden md:flex items-center gap-7">
+            <li>
+              <a
+                href="/index.html"
+                class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="/src/html/collection.html"
+                class="nav-link active text-sm font-medium text-white transition-colors"
+                >Collection</a
+              >
+            </li>
+            <li>
+              <a
+                href="/src/html/features.html"
+                class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors"
+                >Features</a
+              >
+            </li>
+            <li>
+              <a
+                href="/src/html/contact.html"
+                class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors"
+                >Contact</a
+              >
+            </li>
+          </ul>
+          <div class="flex items-center gap-2.5">
+            <button
+              onclick="toggleDark()"
+              id="dark-btn"
+              aria-label="Toggle dark mode"
+              class="hidden md:flex items-center gap-2 text-xs font-medium text-slate-400 hover:text-white bg-surface-800 border border-surface-700 px-3 py-2 rounded-xl transition-all"
+            >
+              <svg
+                id="theme-icon"
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
+                />
+              </svg>
+              <span id="theme-label">Dark</span>
+            </button>
+            <a
+              id="cart-btn"
+              href="/src/html/addtocard.html"
+              aria-label="Cart"
+              class="relative hidden md:flex w-9 h-9 rounded-xl bg-surface-800 border border-surface-700 items-center justify-center text-slate-400 hover:text-white transition-all hover:border-brand-600"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+              <span
+                id="cart-count"
+                class="absolute -top-1.5 -right-1.5 hidden w-4 h-4 rounded-full bg-brand-500 text-[9px] font-bold items-center justify-center"
+                style="color: #fff"
+                >0</span
+              >
+            </a>
+            <a
+              href="/src/html/login.html"
+              class="nav-login-btn hidden md:inline-flex items-center gap-1.5 text-sm font-semibold px-5 py-2 rounded-xl shadow-md"
+              >Login</a
+            >
+            <button
+              onclick="toggleMenu()"
+              class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-surface-800 transition-all border border-surface-700"
+              aria-label="Menu"
+            >
+              <svg
+                id="ic-open"
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <svg
+                id="ic-close"
+                class="w-4 h-4 hidden"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div
+        id="mob-menu"
+        class="hidden md:hidden border-t border-surface-800 bg-surface-900 px-4 pb-5 pt-3"
+      >
+        <a
+          href="/index.html"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-surface-800 transition-all"
+          >Home</a
+        >
+        <a
+          href="/src/html/collection.html"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-white bg-surface-800 transition-all"
+          >Collection</a
+        >
+        <a
+          href="/src/html/features.html"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-surface-800 transition-all"
+          >Features</a
+        >
+        <a
+          href="/src/html/contact.html"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-surface-800 transition-all"
+          >Contact</a
+        >
+        <div class="flex gap-2 pt-3 border-t border-surface-800 mt-2">
+          <button
+            onclick="toggleDark()"
+            class="flex-1 text-xs font-medium text-slate-400 bg-surface-800 border border-surface-700 px-3 py-2.5 rounded-xl hover:text-white transition-all"
+          >
+            🌙 Toggle
+          </button>
+          <a
+            href="/src/html/login.html"
+            class="mob-login-btn flex-1 text-center text-sm font-semibold px-3 py-2.5 rounded-xl transition-all"
+            >Login →</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <div
+      class="page-header bg-gradient-to-b from-surface-950 to-surface-900 border-b border-surface-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="inline-flex items-center gap-2 text-cyan-400 text-xs font-semibold bg-cyan-900/20 border border-cyan-800/40 px-3 py-1 rounded-full mb-4"
+        >
+          ⌚ 2025 Lineup
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold mb-3">
+          <span class="heading-word" style="color: inherit">Full </span
+          ><span class="gt">Collection</span>
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl">
+          Every Bidin X smartwatch model — from sport &amp; health to luxury
+          &amp; kids.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="filter-bar sticky top-[67px] z-40 bg-surface-900/95 backdrop-blur border-b border-surface-800 py-3"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="filter-bar-inner">
+          <div
+            class="search-box flex items-center gap-2 bg-surface-800 border border-surface-700 rounded-xl px-3 py-2"
+          >
+            <svg
+              class="w-4 h-4 text-slate-500 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+            <input
+              id="search"
+              oninput="render()"
+              placeholder="Search watches…"
+              class="bg-transparent text-sm placeholder-slate-600 outline-none flex-1 min-w-0"
+              style="color: inherit"
+            />
+          </div>
+          <div class="filter-bar-row2">
+            <div class="filter-pills-row">
+              <button
+                onclick="setFilter('all', this)"
+                class="filter-pill active text-xs font-semibold border px-3 py-1.5 rounded-full"
+              >
+                All
+              </button>
+              <button
+                onclick="setFilter('sport', this)"
+                class="filter-pill text-xs font-semibold border border-surface-700 bg-surface-800 px-3 py-1.5 rounded-full text-slate-400"
+              >
+                Sport
+              </button>
+              <button
+                onclick="setFilter('luxury', this)"
+                class="filter-pill text-xs font-semibold border border-surface-700 bg-surface-800 px-3 py-1.5 rounded-full text-slate-400"
+              >
+                Luxury
+              </button>
+              <button
+                onclick="setFilter('health', this)"
+                class="filter-pill text-xs font-semibold border border-surface-700 bg-surface-800 px-3 py-1.5 rounded-full text-slate-400"
+              >
+                Health
+              </button>
+              <button
+                onclick="setFilter('kids', this)"
+                class="filter-pill text-xs font-semibold border border-surface-700 bg-surface-800 px-3 py-1.5 rounded-full text-slate-400"
+              >
+                Kids
+              </button>
+            </div>
+            <select
+              onchange="sortProducts(this.value)"
+              class="bg-surface-800 border border-surface-700 text-slate-400 text-xs sm:text-sm px-2.5 py-2 rounded-xl outline-none shrink-0 cursor-pointer"
+            >
+              <option value="default">Featured</option>
+              <option value="price-low">Price ↑</option>
+              <option value="price-high">Price ↓</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex items-center justify-between mb-5">
+        <span id="count" class="text-slate-500 text-sm">8 products</span>
+        <div class="flex gap-2">
+          <button
+            onclick="setView('grid')"
+            id="btn-grid"
+            class="view-btn-on p-2 rounded-lg text-xs"
+            title="Grid"
+          >
+            ▦
+          </button>
+          <button
+            onclick="setView('list')"
+            id="btn-list"
+            class="p-2 rounded-lg bg-surface-800 border border-surface-700 text-slate-400 text-xs hover:text-white transition-all"
+            title="List"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+      <div
+        id="product-grid"
+        class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"
+      ></div>
+      <div id="empty" class="hidden text-center py-20 text-slate-600 text-lg">
+        No products found.
+      </div>
+    </div>
+    <footer class="bg-surface-950 border-t border-surface-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+          <div class="col-span-2 lg:col-span-2">
+            <a href="index.html" class="flex items-center gap-2.5 mb-4">
+              <div
+                class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+              >
+                <span class="logo-text text-white text-base">X</span>
+              </div>
+              <span class="logo-text text-white"
+                >Bidin <span class="gt">X</span></span
+              >
+            </a>
+            <p class="text-slate-500 text-sm leading-relaxed mb-5 max-w-xs">
+              Premium smartwatches engineered for performance, health, and
+              timeless style.
+            </p>
+            <div class="flex gap-3">
+              <a
+                href="https://web.facebook.com/istad.co"
+                class="w-8 h-8 rounded-xl bg-surface-800 border border-surface-700 flex items-center justify-center text-slate-500 hover:text-white hover:border-brand-600 transition-all text-xs font-bold"
+                ><i class="bi bi-facebook"></i> </a
+              >
+              <a
+                href="https://www.youtube.com/results?search_query=istad"
+                class="w-8 h-8 rounded-xl bg-surface-800 border border-surface-700 flex items-center justify-center text-slate-500 hover:text-white hover:border-brand-600 transition-all text-xs font-bold"
+                ><i class="bi bi-youtube"></i></a
+              >
+              <a
+                href="https://www.cstad.edu.kh/"
+                class="w-8 h-8 rounded-xl bg-surface-800 border border-surface-700 flex items-center justify-center text-slate-500 hover:text-white hover:border-brand-600 transition-all text-xs font-bold"
+                ><i class="bi bi-google"></i></a
+              >
+            </div>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-4">Products</div>
+            <ul class="space-y-2.5 text-sm text-slate-500">
+              <li>
+                <a
+                  href="src/html/collection.html"
+                  class="hover:text-white transition-colors"
+                  >Collection</a
+                >
+              </li>
+              <li>
+                <a
+                  href="src/html/features.html"
+                  class="hover:text-white transition-colors"
+                  >Features</a
+                >
+              </li>
+             
+            </ul>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-4">Company</div>
+            <ul class="space-y-2.5 text-sm text-slate-500">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">Blog</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Careers</a
+                >
+              </li>
+  
+            </ul>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm mb-4">Support</div>
+            <ul class="space-y-2.5 text-sm text-slate-500">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Help Center</a
+                >
+              </li>
+              
+              <li>
+                <a
+                  href="src/html/contact.html"
+                  class="hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-surface-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+          <p class="text-slate-700 text-sm">
+            © 2025 Bidin X. All rights reserved.
+          </p>
+          <div class="flex items-center gap-5 text-slate-700 text-sm">
+            <a href="#" class="hover:text-white transition-colors">Privacy</a>
+            <a href="#" class="hover:text-white transition-colors">Terms</a>
+            <a href="#" class="hover:text-white transition-colors">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 left-6 sm:left-auto bg-surface-800 border border-green-700/60 text-sm font-medium px-5 py-3.5 rounded-2xl shadow-2xl z-50 hidden transition-all"
+      style="color: #fff"
+    >
+      <div class="flex items-center gap-2.5">
+        <div
+          class="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center text-xs shrink-0"
+          style="color: #fff"
+        >
+          ✓
+        </div>
+        <span id="toast-msg">Done!</span>
+      </div>
+    </div>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          brand: "BidinX",
+          name: "ProX Ultra",
+          desc: "AMOLED display with GPS & heart rate monitor. The ultimate performance watch.",
+          price: 299,
+          oldPrice: 349,
+          rating: 4.8,
+          reviews: 234,
+          tags: ["GPS", "AMOLED", "5ATM"],
+          badge: "hot",
+          category: "luxury",
+          img: "/src/images/cardimg1.jpg",
+        },
+        {
+          id: 2,
+          brand: "BidinX",
+          name: "ActiveX Sport",
+          desc: "Built for athletes — VO2 max, sleep tracking & 14-day battery life.",
+          price: 199,
+          oldPrice: null,
+          rating: 4.7,
+          reviews: 189,
+          tags: ["Sport", "14-Day", "SpO2"],
+          badge: "new",
+          category: "sport",
+          img: "/src/images/sport.png",
+        },
+        {
+          id: 3,
+          brand: "BidinX",
+          name: "SlimX Classic",
+          desc: "Ultra-thin design with sapphire glass, ECG & premium leather strap.",
+          price: 399,
+          oldPrice: 449,
+          rating: 4.9,
+          reviews: 97,
+          tags: ["Sapphire", "Slim", "ECG"],
+          badge: "sale",
+          category: "luxury",
+          img: "/src/images/classic.png",
+        },
+        {
+          id: 4,
+          brand: "BidinX",
+          name: "HealthX Pro",
+          desc: "Medical-grade sensors — ECG, blood glucose & stress monitoring.",
+          price: 349,
+          oldPrice: null,
+          rating: 4.6,
+          reviews: 312,
+          tags: ["ECG", "Glucose", "Health"],
+          badge: "new",
+          category: "health",
+          img: "/src/images/health.png",
+        },
+        {
+          id: 5,
+          brand: "BidinX",
+          name: "KidX Buddy",
+          desc: "Fun & safe watch for kids with GPS tracking & SOS button.",
+          price: 99,
+          oldPrice: 129,
+          rating: 4.5,
+          reviews: 445,
+          tags: ["GPS", "SOS", "Kids"],
+          badge: "sale",
+          category: "kids",
+          img: "/src/images/kid.jpg",
+        },
+        {
+          id: 6,
+          brand: "BidinX",
+          name: "RunX Elite",
+          desc: "Precision running metrics with real-time pace coaching.",
+          price: 249,
+          oldPrice: null,
+          rating: 4.7,
+          reviews: 156,
+          tags: ["Running", "Pace", "GPS"],
+          badge: null,
+          category: "sport",
+          img: "/src/images/run.png",
+        },
+        {
+          id: 7,
+          brand: "BidinX",
+          name: "ZenX Health",
+          desc: "Mindfulness, sleep quality & mental wellness tracking.",
+          price: 179,
+          oldPrice: 219,
+          rating: 4.4,
+          reviews: 208,
+          tags: ["Sleep", "Stress", "Zen"],
+          badge: "sale",
+          category: "health",
+          img: "/src/images/zenx.png",
+        },
+        {
+          id: 8,
+          brand: "BidinX",
+          name: "TitanX Max",
+          desc: "Military-grade titanium case with 21-day battery life.",
+          price: 449,
+          oldPrice: null,
+          rating: 4.9,
+          reviews: 73,
+          tags: ["Titanium", "MIL-STD", "21d"],
+          badge: "new",
+          category: "luxury",
+          img: "/src/images/last.png",
+        },
+      ];
+      const BADGES = {
+        new: "bg-cyan-900/60 border border-cyan-800/60 text-cyan-400",
+        sale: "bg-red-900/60 border border-red-800/60 text-red-400",
+        hot: "bg-orange-900/60 border border-orange-800/60 text-orange-400",
+      };
+      const BL = { new: "NEW", sale: "SALE", hot: "🔥 HOT" };
+      let filter = "all",
+        view = "grid",
+        wish = new Set(),
+        cartN = 0;
+      const D = () => document.documentElement.classList.contains("dark");
+      const C = {
+        text: () => (D() ? "#fff" : "#0f172a"),
+        sub: () => (D() ? "#94a3b8" : "#5e6e90"),
+        tag: () => (D() ? "#94a3b8" : "#4b5a7a"),
+        tagBg: () => (D() ? "#0f172a" : "#eef1f8"),
+        tagBdr: () => (D() ? "#334155" : "#c8d0e0"),
+        bg: () => (D() ? "#1e293b" : "#fff"),
+        bdr: () => (D() ? "#334155" : "#dde3f0"),
+        div: () => (D() ? "#334155" : "#e2e8f0"),
+        img: () => (D() ? "#030712" : "#dde3f0"),
+        wBg: () => (D() ? "rgba(15,23,42,.85)" : "rgba(255,255,255,.9)"),
+        wBdr: () => (D() ? "#334155" : "#c8d0e0"),
+        wC: (id) => (wish.has(id) ? "#f87171" : "#64748b"),
+      };
+      function stars(r) {
+        return Array.from(
+          { length: 5 },
+          (_, i) =>
+            `<span style="color:${i < Math.round(r) ? "#facc15" : "#334155"}">★</span>`,
+        ).join("");
+      }
+      function render() {
+        const q = document.getElementById("search").value.toLowerCase();
+        let list = products.filter(
+          (p) =>
+            (filter === "all" || p.category === filter) &&
+            (!q ||
+              p.name.toLowerCase().includes(q) ||
+              p.desc.toLowerCase().includes(q) ||
+              p.tags.some((t) => t.toLowerCase().includes(q))),
+        );
+        document.getElementById("count").textContent =
+          `${list.length} product${list.length !== 1 ? "s" : ""}`;
+        const g = document.getElementById("product-grid"),
+          e = document.getElementById("empty");
+        if (!list.length) {
+          g.innerHTML = "";
+          e.classList.remove("hidden");
+          return;
+        }
+        e.classList.add("hidden");
+        const isG = view === "grid";
+        g.className = isG
+          ? "grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"
+          : "grid grid-cols-1 gap-3 sm:gap-4";
+        if (isG) {
+          g.innerHTML = list
+            .map(
+              (
+                p,
+              ) => `<div class="card-lift rounded-2xl overflow-hidden flex flex-col" style="background:${C.bg()};border:1px solid ${C.bdr()}">
+    <div class="relative overflow-hidden" style="height:160px;background:${C.img()}">
+      <div class="absolute inset-0 z-[1] pointer-events-none" style="background:linear-gradient(to top,rgba(3,7,18,.5),transparent)"></div>
+      ${p.badge ? `<span class="absolute top-2 left-2 z-10 text-[10px] font-bold px-2 py-0.5 rounded-full ${BADGES[p.badge]}">${BL[p.badge]}</span>` : ""}
+      <button onclick="toggleWish(${p.id},this)" aria-label="Wishlist" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-xl flex items-center justify-center transition-colors" style="background:${C.wBg()};border:1px solid ${C.wBdr()};color:${C.wC(p.id)}">
+        <svg class="w-3 h-3" fill="${wish.has(p.id) ? "currentColor" : "none"}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      </button>
+      <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/src/images/sectionimg.jpg'"/>
+    </div>
+    <div class="p-3 sm:p-4 flex flex-col flex-1">
+      <div class="flex items-center justify-between mb-1.5">
+        <span style="color:#60a5fa;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em">${p.brand}</span>
+        <span style="display:flex;align-items:center;font-size:10px">${stars(p.rating)}<span style="color:${C.sub()};margin-left:3px">${p.rating}</span></span>
+      </div>
+      <h3 class="font-display font-bold text-sm sm:text-base mb-1 leading-snug truncate" style="color:${C.text()}">${p.name}</h3>
+      <p class="text-[11px] leading-relaxed mb-2 line-clamp-2 hidden sm:block" style="color:${C.sub()}">${p.desc}</p>
+      <div class="flex gap-1 flex-wrap mb-3">${p.tags
+        .slice(0, 2)
+        .map(
+          (t) =>
+            `<span style="font-size:10px;color:${C.tag()};background:${C.tagBg()};border:1px solid ${C.tagBdr()};padding:1px 6px;border-radius:6px">${t}</span>`,
+        )
+        .join("")}</div>
+      <div class="mt-auto pt-2.5 flex items-center justify-between gap-1" style="border-top:1px solid ${C.div()}">
+        <div class="flex items-baseline gap-1 min-w-0"><span class="font-display font-extrabold text-lg sm:text-xl" style="color:${C.text()}">$${p.price}</span>${p.oldPrice ? `<span class="text-xs line-through hidden sm:inline" style="color:${C.sub()}">$${p.oldPrice}</span>` : ""}</div>
+        <button onclick="addCart()" class="add-cart-btn text-[10px] sm:text-xs font-semibold px-2.5 sm:px-3.5 py-2 rounded-xl transition-all shrink-0 whitespace-nowrap">+ Cart</button>
+      </div>
+    </div>
+  </div>`,
+            )
+            .join("");
+        } else {
+          g.innerHTML = list
+            .map(
+              (
+                p,
+              ) => `<div class="card-lift list-card rounded-2xl" style="background:${C.bg()};border:1px solid ${C.bdr()}">
+    <div class="list-card-img" style="background:${C.img()}">
+      ${p.badge ? `<span class="absolute top-2 left-2 z-10 text-[10px] font-bold px-2 py-0.5 rounded-full ${BADGES[p.badge]}">${BL[p.badge]}</span>` : ""}
+      <button onclick="toggleWish(${p.id},this)" aria-label="Wishlist" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-lg flex items-center justify-center transition-colors" style="background:${C.wBg()};border:1px solid ${C.wBdr()};color:${C.wC(p.id)}">
+        <svg class="w-3 h-3" fill="${wish.has(p.id) ? "currentColor" : "none"}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      </button>
+      <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" style="min-height:150px" onerror="this.src='/src/images/sectionimg.jpg'"/>
+    </div>
+    <div class="list-card-body">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.25rem"><span style="color:#60a5fa;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em">${p.brand}</span><span style="display:flex;align-items:center;font-size:10px">${stars(p.rating)}<span style="color:${C.sub()};margin-left:3px">${p.rating}</span></span></div>
+        <h3 class="font-display font-bold text-sm" style="color:${C.text()};margin-bottom:.25rem">${p.name}</h3>
+        <p style="color:${C.sub()};font-size:11px;line-height:1.5;margin-bottom:.5rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${p.desc}</p>
+        <div class="list-card-tags">${p.tags.map((t) => `<span style="color:${C.tag()};background:${C.tagBg()};border:1px solid ${C.tagBdr()};font-size:10px;padding:2px 8px;border-radius:6px;flex-shrink:0">${t}</span>`).join("")}</div>
+      </div>
+      <div class="list-card-footer" style="border-top:1px solid ${C.div()}">
+        <div class="price-block"><span class="font-display font-extrabold" style="font-size:1.25rem;color:${C.text()}">$${p.price}</span>${p.oldPrice ? `<span style="font-size:12px;color:${C.sub()};text-decoration:line-through">$${p.oldPrice}</span>` : ""}</div>
+        <button onclick="addCart()" class="add-cart-btn font-semibold rounded-xl transition-all shrink-0" style="font-size:11px;padding:.5rem .875rem;white-space:nowrap">Add to Cart</button>
+      </div>
+    </div>
+  </div>`,
+            )
+            .join("");
+        }
+      }
+      function setFilter(f, btn) {
+        filter = f;
+        document
+          .querySelectorAll(".filter-pill")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      }
+      function setView(v) {
+        view = v;
+        document.getElementById("btn-grid").className =
+          v === "grid"
+            ? "view-btn-on p-2 rounded-lg text-xs"
+            : "p-2 rounded-lg bg-surface-800 border border-surface-700 text-slate-400 hover:text-white transition-all text-xs";
+        document.getElementById("btn-list").className =
+          v === "list"
+            ? "view-btn-on p-2 rounded-lg text-xs"
+            : "p-2 rounded-lg bg-surface-800 border border-surface-700 text-slate-400 hover:text-white transition-all text-xs";
+        render();
+      }
+      function sortProducts(v) {
+        const s = {
+          default: (a, b) => a.id - b.id,
+          "price-low": (a, b) => a.price - b.price,
+          "price-high": (a, b) => b.price - a.price,
+          rating: (a, b) => b.rating - a.rating,
+        };
+        products.sort(s[v] || s.default);
+        render();
+      }
+      function toggleWish(id, btn) {
+        wish.has(id) ? wish.delete(id) : wish.add(id);
+        btn.style.color = C.wC(id);
+        btn
+          .querySelector("svg")
+          .setAttribute("fill", wish.has(id) ? "currentColor" : "none");
+        showToast(
+          wish.has(id) ? "Added to wishlist ♥" : "Removed from wishlist",
+        );
+      }
+      function addCart() {
+        cartN++;
+        const c = document.getElementById("cart-count");
+        c.textContent = cartN;
+        c.classList.remove("hidden");
+        c.classList.add("flex");
+        showToast("Added to cart! 🛒");
+      }
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        t.classList.remove("hidden");
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.add("hidden"), 2800);
+      }
+      function toggleMenu() {
+        document.getElementById("mob-menu").classList.toggle("hidden");
+        document.getElementById("ic-open").classList.toggle("hidden");
+        document.getElementById("ic-close").classList.toggle("hidden");
+      }
+      function toggleDark() {
+        const html = document.documentElement;
+        html.classList.toggle("dark");
+        const d = html.classList.contains("dark");
+        document.getElementById("theme-label").textContent = d
+          ? "Dark"
+          : "Light";
+        document.getElementById("theme-icon").innerHTML = d
+          ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>'
+          : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.02 0l-.7-.7M6.34 6.34l-.7-.7M12 5a7 7 0 100 14A7 7 0 0012 5z"/>';
+        render(); // re-render cards so JS colors update instantly
+      }
+      window.addEventListener("scroll", () => {
+        document.getElementById("navbar").style.boxShadow =
+          window.scrollY > 20 ? "0 4px 30px rgba(0,0,0,.35)" : "none";
+      });
+      render();
+    </script>
+  </body>
+</html>
